@@ -1,11 +1,17 @@
 """
-Generate a professional 12-slide Meridiana business deck (.pptx).
+Generate a professional, Microsoft PowerPoint-compatible 12-slide Meridiana deck.
 
 Run from anywhere:
     python scripts/generate_business_deck.py
 
-The output file is written to the repository root as Meridiana_Business_Deck.pptx.
-No secrets or credentials are included in the deck.
+The output file is written to the repository root as
+Meridiana_Business_Deck_MS_PPT.pptx.
+
+Compatibility notes:
+    - Standard Office Open XML (.pptx), no macros or external add-ins.
+    - Calibri font is used for reliable rendering in older PowerPoint versions.
+    - Only standard shapes, text boxes and tables are used.
+    - No secrets or credentials are included in the deck.
 """
 
 from pathlib import Path
@@ -17,7 +23,7 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "Meridiana_Business_Deck.pptx"
+OUTPUT = ROOT / "Meridiana_Business_Deck_MS_PPT.pptx"
 
 NAVY = RGBColor(7, 20, 38)
 NAVY_2 = RGBColor(13, 34, 61)
@@ -33,7 +39,7 @@ LINE = RGBColor(38, 66, 101)
 
 SLIDE_W = 13.333
 SLIDE_H = 7.5
-FONT = "Aptos"
+FONT = "Calibri"
 
 
 def set_background(slide, color=NAVY):
@@ -193,14 +199,16 @@ def build():
     prs = Presentation()
     prs.slide_width = Inches(SLIDE_W)
     prs.slide_height = Inches(SLIDE_H)
-    prs.core_properties.title = "Meridiana — Business Deck"
+    prs.core_properties.title = "Meridiana — Business Deck (MS PowerPoint Compatible)"
     prs.core_properties.author = "Tejal Walankar (YF18A)"
     prs.core_properties.subject = "M&A Advisory Website and Confidential Client Portal"
+    prs.core_properties.keywords = "Meridiana, business deck, PowerPoint, M&A"
+    prs.core_properties.comments = "Standard .pptx with Calibri, standard shapes, notes and no macros."
 
     # ------------------------------------------------------------------ Slide 1
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_background(slide)
-    rect(slide, 0, 0, Inches(SLIDE_W), Inches(0.18), GOLD)
+    rect(slide, 0, 0, SLIDE_W, 0.18, GOLD)
     rect(slide, 0.85, 1.55, 0.12, 2.05, GOLD)
     textbox(slide, 1.15, 1.50, 10.8, 1.05, "MERIDIANA", size=54, color=WHITE, bold=True)
     textbox(
